@@ -1,0 +1,14 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "food",
+	"ingredients": [
+		"minecraft:wheat",
+		"minecraft:wheat",
+		"minecraft:cooked_beef",
+		"minecraft:potato"
+	],
+	"result": {
+		"id": "gastronomia:empanada",
+		"count": 2
+	}
+}

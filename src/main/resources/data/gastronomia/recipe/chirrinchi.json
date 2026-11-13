@@ -1,0 +1,15 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "food",
+	"ingredients": [
+		"minecraft:sugar_cane",
+		"minecraft:sweet_berries",
+		"gastronomia:chili_pepper",
+		"minecraft:glass_bottle",
+		"minecraft:water_bucket"
+	],
+	"result": {
+		"id": "gastronomia:chirrinchi",
+		"count": 1
+	}
+}

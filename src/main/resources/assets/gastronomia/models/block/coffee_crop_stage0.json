@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:block/cross",
+	"textures": {
+		"cross": "gastronomia:block/coffee_crop_stage0"
+	}
+}

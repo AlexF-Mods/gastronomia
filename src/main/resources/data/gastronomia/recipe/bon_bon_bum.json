@@ -1,0 +1,13 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "food",
+	"ingredients": [
+		"minecraft:sugar",
+		"minecraft:sweet_berries",
+		"minecraft:stick"
+	],
+	"result": {
+		"id": "gastronomia:bon_bon_bum",
+		"count": 2
+	}
+}

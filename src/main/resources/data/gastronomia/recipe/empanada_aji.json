@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "food",
+	"ingredients": [
+		"gastronomia:empanada",
+		"gastronomia:chili_pepper"
+	],
+	"result": {
+		"id": "gastronomia:empanada_aji",
+		"count": 1
+	}
+}

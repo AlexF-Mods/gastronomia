@@ -1,0 +1,12 @@
+{
+	"required": true,
+	"minVersion": "0.8",
+	"package": "io.github.alexf6.gastronomia.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"CameraSwayMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

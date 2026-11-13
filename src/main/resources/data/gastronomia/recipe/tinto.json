@@ -1,0 +1,13 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "food",
+	"ingredients": [
+		"gastronomia:roasted_coffee_beans",
+		"minecraft:glass_bottle",
+		"minecraft:water_bucket"
+	],
+	"result": {
+		"id": "gastronomia:tinto",
+		"count": 1
+	}
+}

@@ -1,0 +1,15 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "food",
+	"ingredients": [
+		"minecraft:sugar_cane",
+		"minecraft:sugar_cane",
+		"minecraft:potato",
+		"minecraft:glass_bottle",
+		"minecraft:water_bucket"
+	],
+	"result": {
+		"id": "gastronomia:aguardiente",
+		"count": 1
+	}
+}

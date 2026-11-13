@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "food",
+	"ingredients": [
+		"minecraft:cooked_porkchop",
+		"minecraft:cooked_beef",
+		"minecraft:egg",
+		"minecraft:potato",
+		"minecraft:wheat",
+		"minecraft:bowl"
+	],
+	"result": {
+		"id": "gastronomia:bandeja_paisa",
+		"count": 1
+	}
+}

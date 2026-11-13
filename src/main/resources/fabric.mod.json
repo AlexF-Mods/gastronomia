@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "gastronomia",
+	"version": "${version}",
+	"name": "Gastronomía",
+	"description": "Gastronomía y consumibles colombianos con buffs para supervivencia y PvP: Tinto, Bandeja Paisa, Empanadas con ají, Aguardiente, Chirrinchi, Chocoramo y Bon Bon Bum, además de cultivos de café y ají picante.",
+	"authors": [
+		"AlexF6"
+	],
+	"contact": {
+		"homepage": "https://github.com/AlexF6/gastronomia",
+		"sources": "https://github.com/AlexF6/gastronomia",
+		"issues": "https://github.com/AlexF6/gastronomia/issues"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/gastronomia/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"io.github.alexf6.gastronomia.GastronomiaMod"
+		],
+		"client": [
+			"io.github.alexf6.gastronomia.client.GastronomiaClient"
+		]
+	},
+	"mixins": [
+		{
+			"config": "gastronomia.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
