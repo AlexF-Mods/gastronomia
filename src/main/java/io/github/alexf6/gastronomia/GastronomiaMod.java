@@ -21,8 +21,10 @@ public class GastronomiaMod implements ModInitializer {
         GastronomiaConfig.get();
         ModBlocks.init();
         ModItems.init();
+        ModOlla.init();
         ModWorldgen.init();
         ModLootModifiers.init();
+        LegacyIds.init();
         LOGGER.info("Gastronomía inicializado correctamente.");
     }
 }

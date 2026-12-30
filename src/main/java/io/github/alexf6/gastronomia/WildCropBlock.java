@@ -1,7 +1,5 @@
 package io.github.alexf6.gastronomia;
 
-import com.mojang.serialization.MapCodec;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.BlockGetter;
@@ -18,17 +16,10 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class WildCropBlock extends VegetationBlock {
 
-    public static final MapCodec<WildCropBlock> CODEC = simpleCodec(WildCropBlock::new);
-
     private static final VoxelShape SHAPE = Block.box(2.0, 0.0, 2.0, 14.0, 13.0, 14.0);
 
     public WildCropBlock(BlockBehaviour.Properties properties) {
         super(properties);
-    }
-
-    @Override
-    public MapCodec<WildCropBlock> codec() {
-        return CODEC;
     }
 
     @Override

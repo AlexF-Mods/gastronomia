@@ -3,7 +3,7 @@
 	"id": "gastronomia",
 	"version": "${version}",
 	"name": "Gastronomía",
-	"description": "Gastronomía y consumibles colombianos con buffs para supervivencia y PvP: Tinto, Bandeja Paisa, Empanadas con ají, Aguardiente, Chirrinchi, Chocoramo y Bon Bon Bum, además de cultivos de café y ají picante.",
+	"description": "Comida, cultivos y cocina de Colombia: café y ají, tinto, bandeja paisa, empanadas, aguardiente, frutas tropicales y una olla de barro para sopas y aguapanela.",
 	"authors": [
 		"AlexF6"
 	],
@@ -34,5 +34,9 @@
 		"minecraft": "~26.3",
 		"java": ">=25",
 		"fabric-api": "*"
+	},
+	"breaks": {
+		"puebloyparamo": "<2.0.0",
+		"mitosyfauna": "<2.0.0"
 	}
 }

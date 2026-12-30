@@ -1,6 +1,6 @@
 {
 	"type": "minecraft:crafting_shapeless",
-	"category": "food",
+	"category": "misc",
 	"ingredients": [
 		"gastronomia:roasted_coffee_beans",
 		"minecraft:glass_bottle",

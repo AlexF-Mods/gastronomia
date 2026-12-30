@@ -1,6 +1,7 @@
 package io.github.alexf6.gastronomia;
 
 import java.util.List;
+import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.stream.Stream;
 
@@ -11,11 +12,19 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemUseAnimation;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.level.block.Block;
 
 /**
@@ -39,6 +48,57 @@ public final class ModItems {
     public static final Item BON_BON_BUM = registerConsumable("bon_bon_bum", ConsumableProfile.BON_BON_BUM);
     public static final Item CHOCORAMO = registerConsumable("chocoramo", ConsumableProfile.CHOCORAMO);
 
+    // Olla de barro y lo que se cocina en ella
+    public static final Item OLLA_BARRO = register("olla_barro",
+            props -> new BlockItem(ModBlocks.OLLA_BARRO, props.useBlockDescriptionPrefix()));
+    public static final Item AGUAPANELA_CALIENTE = registerDish(
+            "aguapanela_caliente", 5, 0.65F, ItemUseAnimation.DRINK, 1.2F, Items.GLASS_BOTTLE,
+            entity -> {
+                entity.setTicksFrozen(0);
+                entity.addEffect(new MobEffectInstance(MobEffects.SPEED, 1200, 0));
+                entity.addEffect(new MobEffectInstance(MobEffects.HASTE, 1800, 0));
+            }
+    );
+
+    public static final Item CALDO_COSTILLA = registerDish(
+            "caldo_costilla", 8, 0.85F, ItemUseAnimation.EAT, 1.5F, Items.BOWL,
+            entity -> {
+                entity.removeEffect(MobEffects.NAUSEA);
+                entity.removeEffect(MobEffects.MINING_FATIGUE);
+                entity.heal(4.0F);
+                entity.addEffect(new MobEffectInstance(MobEffects.SPEED, 900, 0));
+            }
+    );
+
+    public static final Item AJIACO = registerDish(
+            "ajiaco", 10, 0.95F, ItemUseAnimation.EAT, 1.5F, Items.BOWL,
+            entity -> entity.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 1200, 1))
+    );
+
+    public static final Item SANCOCHO = registerDish(
+            "sancocho", 11, 1.0F, ItemUseAnimation.EAT, 1.5F, Items.BOWL,
+            entity -> {
+                entity.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 160, 0));
+                entity.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 900, 0));
+            }
+    );
+
+    // Frutas tropicales y bebida campesina
+    public static final Item MANGO_BICHE = registerDish("mango_biche", 4, 0.5F, ItemUseAnimation.EAT, 1.2F, null,
+            entity -> {
+                entity.addEffect(new MobEffectInstance(MobEffects.SPEED, 160, 0));
+                entity.removeEffect(MobEffects.POISON);
+            });
+    public static final Item LULO = registerDish("lulo", 4, 0.5F, ItemUseAnimation.EAT, 1.2F, null,
+            entity -> {
+                entity.addEffect(new MobEffectInstance(MobEffects.HASTE, 240, 0));
+                entity.setAirSupply(Math.min(entity.getMaxAirSupply(), entity.getAirSupply() + 90));
+            });
+    public static final Item MARACUYA = registerDish("maracuya", 5, 0.6F, ItemUseAnimation.EAT, 1.2F, null,
+            entity -> entity.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 100, 0)));
+    public static final Item CAFE_CAMPESINO = registerDish("cafe_campesino", 2, 0.3F, ItemUseAnimation.DRINK, 1.2F, Items.GLASS_BOTTLE,
+            entity -> entity.addEffect(new MobEffectInstance(MobEffects.SPEED, 900, 0)));
+
     public static final ResourceKey<CreativeModeTab> GASTRONOMIA_TAB_KEY = ResourceKey.create(
             Registries.CREATIVE_MODE_TAB,
             GastronomiaMod.id("gastronomia")
@@ -52,7 +112,15 @@ public final class ModItems {
             AGUARDIENTE,
             CHIRRINCHI,
             BON_BON_BUM,
-            CHOCORAMO
+            CHOCORAMO,
+            AGUAPANELA_CALIENTE,
+            CALDO_COSTILLA,
+            AJIACO,
+            SANCOCHO,
+            MANGO_BICHE,
+            LULO,
+            MARACUYA,
+            CAFE_CAMPESINO
     );
 
     private static final List<Item> INGREDIENT_ITEMS = List.of(
@@ -62,10 +130,9 @@ public final class ModItems {
             CHILI_PEPPER
     );
 
-    private static final List<Item> ALL_TAB_ITEMS = Stream.concat(
-            FOOD_TAB_ITEMS.stream(),
-            INGREDIENT_ITEMS.stream()
-    ).toList();
+    private static final List<Item> ALL_TAB_ITEMS = Stream.of(List.of(OLLA_BARRO), FOOD_TAB_ITEMS, INGREDIENT_ITEMS)
+            .flatMap(List::stream)
+            .toList();
 
     private static Item registerSimple(String name) {
         return register(name, Item::new);
@@ -77,6 +144,37 @@ public final class ModItems {
 
     private static Item registerConsumable(String name, ConsumableProfile profile) {
         return register(name, props -> new GastronomiaConsumableItem(profile, profile.applyTo(props)));
+    }
+
+    /** Plato con un efecto fijo. {@code remainder} es el recipiente que devuelve, o {@code null}. */
+    private static Item registerDish(
+            String name,
+            int nutrition,
+            float saturation,
+            ItemUseAnimation animation,
+            float seconds,
+            Item remainder,
+            Consumer<LivingEntity> effect
+    ) {
+        return register(name, props -> {
+            boolean drink = animation == ItemUseAnimation.DRINK;
+            FoodProperties food = new FoodProperties.Builder()
+                    .nutrition(nutrition)
+                    .saturationModifier(saturation)
+                    .alwaysEdible()
+                    .build();
+            Consumable consumable = Consumable.builder()
+                    .consumeSeconds(seconds)
+                    .animation(animation)
+                    .sound(drink ? SoundEvents.GENERIC_DRINK : SoundEvents.GENERIC_EAT)
+                    .hasConsumeParticles(!drink)
+                    .build();
+            Item.Properties configured = props.food(food, consumable);
+            if (remainder != null) {
+                configured = configured.stacksTo(16).usingConvertsTo(remainder);
+            }
+            return new DescribedItem(configured, "item.gastronomia." + name + ".desc", effect);
+        });
     }
 
     private static Item register(String name, Function<Item.Properties, Item> factory) {
@@ -97,6 +195,8 @@ public final class ModItems {
 
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS)
                 .register(tab -> FOOD_TAB_ITEMS.forEach(tab::accept));
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS)
+                .register(tab -> tab.accept(OLLA_BARRO));
     }
 
     private ModItems() {}

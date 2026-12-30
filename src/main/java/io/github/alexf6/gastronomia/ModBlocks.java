@@ -2,6 +2,7 @@ package io.github.alexf6.gastronomia;
 
 import java.util.function.Function;
 
+import io.github.alexf6.gastronomia.olla.ClayPotBlock;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -13,7 +14,7 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 
 /**
- * Registro de bloques de cultivo y plantas silvestres del mod.
+ * Registro de cultivos, plantas silvestres y la Olla de barro del mod.
  */
 public final class ModBlocks {
 
@@ -41,6 +42,16 @@ public final class ModBlocks {
             wildPlantProperties()
     );
 
+    public static final Block OLLA_BARRO = register(
+            "olla_barro",
+            ClayPotBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_RED)
+                    .strength(1.5F, 4.0F)
+                    .noOcclusion()
+                    .sound(SoundType.DECORATED_POT)
+    );
+
     private static BlockBehaviour.Properties cropProperties() {
         return BlockBehaviour.Properties.of()
                 .mapColor(MapColor.PLANT)
@@ -48,7 +59,7 @@ public final class ModBlocks {
                 .randomTicks()
                 .instabreak()
                 .sound(SoundType.CROP)
-                .pushReaction(PushReaction.DESTROY);
+                .pushReaction(PushReaction.POPPED);
     }
 
     private static BlockBehaviour.Properties wildPlantProperties() {
@@ -58,7 +69,7 @@ public final class ModBlocks {
                 .instabreak()
                 .sound(SoundType.GRASS)
                 .offsetType(BlockBehaviour.OffsetType.XZ)
-                .pushReaction(PushReaction.DESTROY);
+                .pushReaction(PushReaction.POPPED);
     }
 
     private static Block register(

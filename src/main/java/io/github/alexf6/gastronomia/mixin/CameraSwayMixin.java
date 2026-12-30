@@ -18,7 +18,7 @@ public abstract class CameraSwayMixin {
     private float gastronomia$applyDrunkYaw(float yRot) {
         Minecraft mc = Minecraft.getInstance();
         Camera camera = (Camera) (Object) this;
-        if (mc.player == null || camera.getEntity() != mc.player) {
+        if (mc.player == null || camera.entity() != mc.player) {
             return yRot;
         }
         float partialTick = mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
@@ -29,7 +29,7 @@ public abstract class CameraSwayMixin {
     private float gastronomia$applyDrunkPitch(float xRot) {
         Minecraft mc = Minecraft.getInstance();
         Camera camera = (Camera) (Object) this;
-        if (mc.player == null || camera.getEntity() != mc.player) {
+        if (mc.player == null || camera.entity() != mc.player) {
             return xRot;
         }
         float partialTick = mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);

@@ -30,7 +30,8 @@ class GastronomiaConfigTest {
                 9999,
                 50.0F,
                 0.0F,
-                999.0F
+                999.0F,
+                5
         );
 
         assertEquals(GastronomiaConfig.MAX_BUFF_SECONDS, config.tintoDurationSeconds());
@@ -46,15 +47,29 @@ class GastronomiaConfigTest {
         assertEquals(GastronomiaConfig.MAX_WOBBLE, config.cameraWobbleIntensity());
         assertEquals(0.5F, config.bonBonBumHealAmount());
         assertEquals(GastronomiaConfig.MAX_HEAL, config.chocoramoHealAmount());
+        assertEquals(20, config.ollaCookTimeTicks());
+    }
+
+    @Test
+    void ollaTimeComesFromPuebloyparamoUntilSetHere() throws IOException {
+        Path file = dir.resolve("gastronomia.json");
+        Path legacy = dir.resolve("puebloyparamo.json");
+        Files.writeString(legacy, "{ \"ollaCookTimeTicks\": 300 }");
+
+        Files.writeString(file, "{ \"tintoDurationSeconds\": 240 }");
+        assertEquals(300, GastronomiaConfig.load(file, legacy).ollaCookTimeTicks());
+
+        Files.writeString(file, "{ \"ollaCookTimeTicks\": 80 }");
+        assertEquals(80, GastronomiaConfig.load(file, legacy).ollaCookTimeTicks());
     }
 
     @Test
     void missingFileIsCreatedWithDefaults() {
         Path file = dir.resolve("gastronomia.json");
 
-        assertEquals(GastronomiaConfig.DEFAULTS, GastronomiaConfig.load(file));
+        assertEquals(GastronomiaConfig.DEFAULTS, GastronomiaConfig.load(file, dir.resolve("puebloyparamo.json")));
         assertTrue(Files.exists(file));
-        assertEquals(GastronomiaConfig.DEFAULTS, GastronomiaConfig.load(file));
+        assertEquals(GastronomiaConfig.DEFAULTS, GastronomiaConfig.load(file, dir.resolve("puebloyparamo.json")));
     }
 
     @Test
@@ -62,7 +77,7 @@ class GastronomiaConfigTest {
         Path file = dir.resolve("gastronomia.json");
         Files.writeString(file, "{ \"tintoDurationSeconds\": 240, \"cameraWobbleIntensity\": 0.5 }");
 
-        GastronomiaConfig config = GastronomiaConfig.load(file);
+        GastronomiaConfig config = GastronomiaConfig.load(file, dir.resolve("puebloyparamo.json"));
 
         assertEquals(240, config.tintoDurationSeconds());
         assertEquals(0.5F, config.cameraWobbleIntensity());
@@ -75,7 +90,7 @@ class GastronomiaConfigTest {
         Path file = dir.resolve("gastronomia.json");
         Files.writeString(file, "{ esto no es json");
 
-        assertEquals(GastronomiaConfig.DEFAULTS, GastronomiaConfig.load(file));
+        assertEquals(GastronomiaConfig.DEFAULTS, GastronomiaConfig.load(file, dir.resolve("puebloyparamo.json")));
         assertEquals("{ esto no es json", Files.readString(file));
     }
 }

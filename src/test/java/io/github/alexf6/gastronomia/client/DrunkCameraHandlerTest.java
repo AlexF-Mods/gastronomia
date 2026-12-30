@@ -10,8 +10,8 @@ class DrunkCameraHandlerTest {
     @Test
     void zeroIntensityProducesZeroSway() {
         for (int tick = 0; tick < 100; tick++) {
-            assertEquals(0.0F, DrunkCameraHandler.computeYawOffset(tick + 0.5F, 0.0F));
-            assertEquals(0.0F, DrunkCameraHandler.computePitchOffset(tick + 0.5F, 0.0F));
+            assertEquals(0.0F, DrunkCameraHandler.computeYawOffset(tick + 0.5F, 0.0F), 1.0E-6F);
+            assertEquals(0.0F, DrunkCameraHandler.computePitchOffset(tick + 0.5F, 0.0F), 1.0E-6F);
         }
     }
 

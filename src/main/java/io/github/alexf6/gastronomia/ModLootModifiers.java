@@ -13,8 +13,7 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
-import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 /**
  * Añade semillas de ají y cerezas de café a hierba silvestre y cofres de aldeas.
@@ -43,11 +42,11 @@ public final class ModLootModifiers {
             if (!source.isBuiltin()) return;
 
             if (SHORT_GRASS.equals(key) || TALL_GRASS.equals(key)) {
-                addDrop(tableBuilder, ModItems.CHILI_SEEDS, 0.04F, 1.0F, 1.0F);
-                addDrop(tableBuilder, ModItems.COFFEE_CHERRY, 0.025F, 1.0F, 1.0F);
+                addDrop(tableBuilder, ModItems.CHILI_SEEDS, 0.04F, 1, 1);
+                addDrop(tableBuilder, ModItems.COFFEE_CHERRY, 0.025F, 1, 1);
             } else if (VILLAGE_CHESTS.contains(key)) {
-                addDrop(tableBuilder, ModItems.CHILI_SEEDS, 0.35F, 1.0F, 3.0F);
-                addDrop(tableBuilder, ModItems.COFFEE_CHERRY, 0.35F, 1.0F, 3.0F);
+                addDrop(tableBuilder, ModItems.CHILI_SEEDS, 0.35F, 1, 3);
+                addDrop(tableBuilder, ModItems.COFFEE_CHERRY, 0.35F, 1, 3);
             }
         });
     }
@@ -56,15 +55,15 @@ public final class ModLootModifiers {
             LootTable.Builder tableBuilder,
             ItemLike item,
             float chance,
-            float minCount,
-            float maxCount
+            int minCount,
+            int maxCount
     ) {
         LootPool.Builder pool = LootPool.lootPool()
-                .setRolls(ConstantValue.exactly(1.0F))
+                .setRolls(ContextIntProviders.exactly(1))
                 .when(LootItemRandomChanceCondition.randomChance(chance))
                 .add(LootItem.lootTableItem(item)
-                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(minCount, maxCount))));
-        tableBuilder.pool(pool);
+                        .apply(SetItemCountFunction.setCount(ContextIntProviders.between(minCount, maxCount))));
+        tableBuilder.withPool(pool);
     }
 
     private ModLootModifiers() {}

@@ -2,10 +2,7 @@ package io.github.alexf6.gastronomia;
 
 import java.util.function.Supplier;
 
-import com.mojang.serialization.MapCodec;
-
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
@@ -26,9 +23,6 @@ public class GastronomiaCropBlock extends CropBlock {
     public static final int MAX_AGE = 3;
     public static final IntegerProperty AGE = BlockStateProperties.AGE_3;
 
-    public static final MapCodec<GastronomiaCropBlock> CODEC =
-            simpleCodec(properties -> new GastronomiaCropBlock(properties, () -> Items.AIR));
-
     private static final VoxelShape[] SHAPE_BY_AGE = new VoxelShape[]{
             Block.box(2.0, 0.0, 2.0, 14.0, 4.0, 14.0),
             Block.box(2.0, 0.0, 2.0, 14.0, 7.0, 14.0),
@@ -41,11 +35,6 @@ public class GastronomiaCropBlock extends CropBlock {
     public GastronomiaCropBlock(BlockBehaviour.Properties properties, Supplier<ItemLike> seedSupplier) {
         super(properties);
         this.seedSupplier = seedSupplier;
-    }
-
-    @Override
-    public MapCodec<? extends CropBlock> codec() {
-        return CODEC;
     }
 
     @Override

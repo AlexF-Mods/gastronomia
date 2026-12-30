@@ -1,6 +1,6 @@
 {
 	"type": "minecraft:crafting_shapeless",
-	"category": "food",
+	"category": "misc",
 	"ingredients": [
 		"gastronomia:empanada",
 		"gastronomia:chili_pepper"

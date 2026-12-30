@@ -101,7 +101,7 @@ class ConsumableProfileTest {
         assertEquals("2.5", ConsumableTooltipFormatter.formatHearts(5.0F));
 
         GastronomiaConfig custom = new GastronomiaConfig(
-                240, 120, 45, 5, 25, 30, 45, 15, 30, 25, 1.0F, 5.0F, 6.0F
+                240, 120, 45, 5, 25, 30, 45, 15, 30, 25, 1.0F, 5.0F, 6.0F, 160
         );
         List<Component> tintoLines = new ArrayList<>();
         ConsumableTooltipFormatter.appendTooltip(ConsumableProfile.TINTO, custom, tintoLines::add);

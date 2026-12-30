@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.0 (sin publicar)
+
+- Olla de barro con aguapanela, caldo de costilla, ajiaco y sancocho, que venían de `puebloyparamo`. El tinto, la empanada con ají y el café campesino también se cocinan en ella.
+- Mango biche, lulo, maracuyá y café campesino, que venían de `mitosyfauna`.
+- Los mundos con los ids antiguos conservan todo; `ollaCookTimeTicks` se lee de `config/puebloyparamo.json` mientras no esté aquí.
+- Corregido: el mod no compilaba en 26.3 y sus recetas impedían cargar el mundo.
+- Corregido: tablas de botín y generación de plantas silvestres en el formato de 26.3.
+
 ## 1.0.0
 
 - Lanzamiento inicial del mod **Gastronomía** para Minecraft 26.3 (Fabric).

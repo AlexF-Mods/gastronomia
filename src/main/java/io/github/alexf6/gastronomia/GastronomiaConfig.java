@@ -29,7 +29,8 @@ public record GastronomiaConfig(
         int chirrinchiNauseaSeconds,
         float cameraWobbleIntensity,
         float bonBonBumHealAmount,
-        float chocoramoHealAmount
+        float chocoramoHealAmount,
+        int ollaCookTimeTicks
 ) {
 
     public static final int MIN_SECONDS = 1;
@@ -51,7 +52,8 @@ public record GastronomiaConfig(
             25,
             1.0F,
             4.0F,
-            6.0F
+            6.0F,
+            160
     );
 
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
@@ -70,6 +72,7 @@ public record GastronomiaConfig(
         cameraWobbleIntensity = Math.clamp(cameraWobbleIntensity, 0.0F, MAX_WOBBLE);
         bonBonBumHealAmount = Math.clamp(bonBonBumHealAmount, 0.5F, MAX_HEAL);
         chocoramoHealAmount = Math.clamp(chocoramoHealAmount, 0.5F, MAX_HEAL);
+        ollaCookTimeTicks = Math.clamp(ollaCookTimeTicks, 20, 1200);
     }
 
     /** Se carga una sola vez cuando se solicita por primera vez. */
@@ -81,18 +84,43 @@ public record GastronomiaConfig(
      * Lee la configuración desde {@code file}. Si no existe la crea con valores por defecto; si el JSON es
      * inválido conserva el archivo intacto y usa los valores por defecto.
      */
-    static GastronomiaConfig load(Path file) {
+    static GastronomiaConfig load(Path file, Path legacyFile) {
+        GastronomiaConfig base = withOllaTicks(legacyOllaTicks(legacyFile));
         if (!Files.exists(file)) {
-            write(file, DEFAULTS);
-            return DEFAULTS;
+            write(file, base);
+            return base;
         }
         try (Reader reader = Files.newBufferedReader(file)) {
             Raw raw = GSON.fromJson(reader, Raw.class);
-            return raw == null ? DEFAULTS : raw.toConfig();
+            return raw == null ? base : raw.toConfig(base.ollaCookTimeTicks);
         } catch (IOException | JsonParseException e) {
             GastronomiaMod.LOGGER.warn("No se pudo leer {}; se usan los valores por defecto.", file, e);
-            return DEFAULTS;
+            return base;
         }
+    }
+
+    /**
+     * La Olla de barro vivía en {@code puebloyparamo}: mientras {@code gastronomia.json} no tenga
+     * {@code ollaCookTimeTicks}, se usa el valor que hubiera en {@code puebloyparamo.json}.
+     */
+    private static int legacyOllaTicks(Path legacyFile) {
+        if (Files.exists(legacyFile)) {
+            try (Reader reader = Files.newBufferedReader(legacyFile)) {
+                Raw raw = GSON.fromJson(reader, Raw.class);
+                if (raw != null && raw.ollaCookTimeTicks != null) {
+                    return raw.ollaCookTimeTicks;
+                }
+            } catch (IOException | JsonParseException e) {
+                GastronomiaMod.LOGGER.warn("No se pudo leer {}; no se migra ollaCookTimeTicks.", legacyFile, e);
+            }
+        }
+        return DEFAULTS.ollaCookTimeTicks;
+    }
+
+    private static GastronomiaConfig withOllaTicks(int ticks) {
+        Raw raw = new Raw(DEFAULTS);
+        raw.ollaCookTimeTicks = ticks;
+        return raw.toConfig(ticks);
     }
 
     private static void write(Path file, GastronomiaConfig config) {
@@ -111,7 +139,8 @@ public record GastronomiaConfig(
 
     private static final class Holder {
         static final GastronomiaConfig INSTANCE =
-                load(FabricLoader.getInstance().getConfigDir().resolve(GastronomiaMod.MOD_ID + ".json"));
+                load(FabricLoader.getInstance().getConfigDir().resolve(GastronomiaMod.MOD_ID + ".json"),
+                        FabricLoader.getInstance().getConfigDir().resolve("puebloyparamo.json"));
     }
 
     /** Representación serializable en JSON con valores por defecto para claves faltantes. */
@@ -129,6 +158,7 @@ public record GastronomiaConfig(
         float cameraWobbleIntensity = DEFAULTS.cameraWobbleIntensity;
         float bonBonBumHealAmount = DEFAULTS.bonBonBumHealAmount;
         float chocoramoHealAmount = DEFAULTS.chocoramoHealAmount;
+        Integer ollaCookTimeTicks;
 
         Raw() {}
 
@@ -146,9 +176,10 @@ public record GastronomiaConfig(
             this.cameraWobbleIntensity = config.cameraWobbleIntensity;
             this.bonBonBumHealAmount = config.bonBonBumHealAmount;
             this.chocoramoHealAmount = config.chocoramoHealAmount;
+            this.ollaCookTimeTicks = config.ollaCookTimeTicks;
         }
 
-        GastronomiaConfig toConfig() {
+        GastronomiaConfig toConfig(int fallbackOllaTicks) {
             return new GastronomiaConfig(
                     tintoDurationSeconds,
                     bandejaPaisaAbsorptionSeconds,
@@ -162,7 +193,8 @@ public record GastronomiaConfig(
                     chirrinchiNauseaSeconds,
                     cameraWobbleIntensity,
                     bonBonBumHealAmount,
-                    chocoramoHealAmount
+                    chocoramoHealAmount,
+                    ollaCookTimeTicks != null ? ollaCookTimeTicks : fallbackOllaTicks
             );
         }
     }

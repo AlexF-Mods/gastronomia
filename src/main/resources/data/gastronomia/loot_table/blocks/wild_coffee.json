@@ -2,22 +2,22 @@
 	"type": "minecraft:block",
 	"pools": [
 		{
-			"rolls": 1.0,
+			"rolls": 1,
 			"entries": [
 				{
 					"type": "minecraft:item",
 					"name": "gastronomia:coffee_cherry",
-					"functions": [
+					"modifier": [
 						{
-							"function": "minecraft:set_count",
+							"type": "minecraft:set_count",
 							"count": {
 								"type": "minecraft:uniform",
-								"min": 1.0,
-								"max": 2.0
+								"min": 1,
+								"max": 2
 							}
 						},
 						{
-							"function": "minecraft:explosion_decay"
+							"type": "minecraft:explosion_decay"
 						}
 					]
 				}
