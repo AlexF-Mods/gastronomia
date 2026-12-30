@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:block/cross",
+	"textures": {
+		"cross": "gastronomia:block/mata_platano_2"
+	}
+}

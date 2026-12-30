@@ -1,0 +1,41 @@
+{
+	"parent": "gastronomia:root",
+	"display": {
+		"icon": {
+			"id": "gastronomia:jugo_lulo"
+		},
+		"title": {
+			"translate": "advancements.gastronomia.juices.title"
+		},
+		"description": {
+			"translate": "advancements.gastronomia.juices.description"
+		},
+		"frame": "task"
+	},
+	"criteria": {
+		"jugo_lulo": {
+			"trigger": "minecraft:consume_item",
+			"conditions": {
+				"item": {
+					"items": "gastronomia:jugo_lulo"
+				}
+			}
+		},
+		"jugo_maracuya": {
+			"trigger": "minecraft:consume_item",
+			"conditions": {
+				"item": {
+					"items": "gastronomia:jugo_maracuya"
+				}
+			}
+		},
+		"jugo_mango": {
+			"trigger": "minecraft:consume_item",
+			"conditions": {
+				"item": {
+					"items": "gastronomia:jugo_mango"
+				}
+			}
+		}
+	}
+}

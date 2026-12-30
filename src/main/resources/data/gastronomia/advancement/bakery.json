@@ -1,0 +1,33 @@
+{
+	"parent": "gastronomia:pot",
+	"display": {
+		"icon": {
+			"id": "gastronomia:bunuelo"
+		},
+		"title": {
+			"translate": "advancements.gastronomia.bakery.title"
+		},
+		"description": {
+			"translate": "advancements.gastronomia.bakery.description"
+		},
+		"frame": "task"
+	},
+	"criteria": {
+		"bunuelo": {
+			"trigger": "minecraft:consume_item",
+			"conditions": {
+				"item": {
+					"items": "gastronomia:bunuelo"
+				}
+			}
+		},
+		"pandebono": {
+			"trigger": "minecraft:consume_item",
+			"conditions": {
+				"item": {
+					"items": "gastronomia:pandebono"
+				}
+			}
+		}
+	}
+}

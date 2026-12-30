@@ -1,0 +1,41 @@
+{
+	"parent": "gastronomia:pot",
+	"display": {
+		"icon": {
+			"id": "gastronomia:sancocho"
+		},
+		"title": {
+			"translate": "advancements.gastronomia.soups.title"
+		},
+		"description": {
+			"translate": "advancements.gastronomia.soups.description"
+		},
+		"frame": "task"
+	},
+	"criteria": {
+		"caldo_costilla": {
+			"trigger": "minecraft:consume_item",
+			"conditions": {
+				"item": {
+					"items": "gastronomia:caldo_costilla"
+				}
+			}
+		},
+		"ajiaco": {
+			"trigger": "minecraft:consume_item",
+			"conditions": {
+				"item": {
+					"items": "gastronomia:ajiaco"
+				}
+			}
+		},
+		"sancocho": {
+			"trigger": "minecraft:consume_item",
+			"conditions": {
+				"item": {
+					"items": "gastronomia:sancocho"
+				}
+			}
+		}
+	}
+}

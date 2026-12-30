@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"gastronomia:maracuya",
+		"gastronomia:maracuya",
+		"minecraft:sugar",
+		"minecraft:glass_bottle",
+		"minecraft:glass_bottle",
+		"minecraft:water_bucket"
+	],
+	"result": {
+		"id": "gastronomia:jugo_maracuya",
+		"count": 2
+	}
+}

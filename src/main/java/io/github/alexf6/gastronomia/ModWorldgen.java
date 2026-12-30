@@ -1,45 +1,42 @@
 package io.github.alexf6.gastronomia;
 
+import java.util.function.Predicate;
+
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
+import net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.levelgen.GenerationStep;
-import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 
 /**
- * Registra la generación natural de plantas silvestres de café y ají en biomas compatibles.
+ * Registra en qué biomas crecen las plantas silvestres. Cuántas y dónde está en {@code worldgen/placed_feature}.
  */
 public final class ModWorldgen {
 
-    public static final ResourceKey<PlacedFeature> WILD_COFFEE_PLACED = ResourceKey.create(
-            Registries.PLACED_FEATURE,
-            GastronomiaMod.id("wild_coffee_placed")
-    );
-
-    public static final ResourceKey<PlacedFeature> WILD_CHILI_PLACED = ResourceKey.create(
-            Registries.PLACED_FEATURE,
-            GastronomiaMod.id("wild_chili_placed")
-    );
+    private static final Predicate<BiomeSelectionContext> JUNGLE = BiomeSelectors.tag(BiomeTags.IS_JUNGLE);
+    private static final Predicate<BiomeSelectionContext> FOREST = BiomeSelectors.tag(BiomeTags.IS_FOREST);
+    private static final Predicate<BiomeSelectionContext> HILL = BiomeSelectors.tag(BiomeTags.IS_HILL);
+    private static final Predicate<BiomeSelectionContext> SAVANNA = BiomeSelectors.tag(BiomeTags.IS_SAVANNA);
+    private static final Predicate<BiomeSelectionContext> PLAINS = BiomeSelectors.includeByKey(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS);
+    private static final Predicate<BiomeSelectionContext> SWAMP = BiomeSelectors.includeByKey(Biomes.SWAMP, Biomes.MANGROVE_SWAMP);
 
     public static void init() {
-        BiomeModifications.addFeature(
-                BiomeSelectors.tag(BiomeTags.IS_JUNGLE)
-                        .or(BiomeSelectors.tag(BiomeTags.IS_FOREST))
-                        .or(BiomeSelectors.tag(BiomeTags.IS_HILL)),
-                GenerationStep.Decoration.VEGETAL_DECORATION,
-                WILD_COFFEE_PLACED
-        );
+        add("wild_coffee_placed", JUNGLE.or(FOREST).or(HILL));
+        add("wild_chili_placed", SAVANNA.or(JUNGLE).or(PLAINS));
+        add("wild_yuca_placed", SAVANNA.or(JUNGLE).or(PLAINS));
+        add("wild_maiz_placed", SAVANNA.or(PLAINS));
+        add("wild_lulo_placed", FOREST.or(HILL));
+        add("wild_maracuya_placed", JUNGLE.or(FOREST));
+        add("wild_platano_placed", JUNGLE.or(SWAMP));
+        add("mango_tree_placed", JUNGLE.or(SAVANNA).or(PLAINS));
+    }
 
-        BiomeModifications.addFeature(
-                BiomeSelectors.tag(BiomeTags.IS_SAVANNA)
-                        .or(BiomeSelectors.tag(BiomeTags.IS_JUNGLE))
-                        .or(BiomeSelectors.includeByKey(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS)),
-                GenerationStep.Decoration.VEGETAL_DECORATION,
-                WILD_CHILI_PLACED
-        );
+    private static void add(String feature, Predicate<BiomeSelectionContext> biomes) {
+        BiomeModifications.addFeature(biomes, GenerationStep.Decoration.VEGETAL_DECORATION,
+                ResourceKey.create(Registries.PLACED_FEATURE, GastronomiaMod.id(feature)));
     }
 
     private ModWorldgen() {}

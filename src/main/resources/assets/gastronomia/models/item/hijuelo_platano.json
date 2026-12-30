@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:item/generated",
+	"textures": {
+		"layer0": "gastronomia:item/hijuelo_platano"
+	}
+}

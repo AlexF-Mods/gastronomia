@@ -49,7 +49,7 @@ public final class OllaRecipeRegistry {
                         water,
                         IngredientGroup.of("minecraft:chicken", "minecraft:cooked_chicken"),
                         IngredientGroup.of("minecraft:potato", "minecraft:baked_potato"),
-                        IngredientGroup.of("minecraft:milk_bucket", "minecraft:carrot", "minecraft:sweet_berries")
+                        IngredientGroup.of("minecraft:milk_bucket", "minecraft:carrot", "minecraft:sweet_berries", "gastronomia:maiz")
                 ),
                 "gastronomia:ajiaco",
                 1
@@ -65,8 +65,8 @@ public final class OllaRecipeRegistry {
                                 "minecraft:porkchop", "minecraft:cooked_porkchop",
                                 "minecraft:chicken", "minecraft:cooked_chicken"
                         ),
-                        IngredientGroup.of("minecraft:potato", "minecraft:baked_potato"),
-                        IngredientGroup.of("minecraft:carrot", "minecraft:beetroot")
+                        IngredientGroup.of("minecraft:potato", "minecraft:baked_potato", "gastronomia:yuca"),
+                        IngredientGroup.of("minecraft:carrot", "minecraft:beetroot", "gastronomia:platano", "gastronomia:maiz")
                 ),
                 "gastronomia:sancocho",
                 1
@@ -108,6 +108,39 @@ public final class OllaRecipeRegistry {
                 "gastronomia:cafe_campesino",
                 2
         ));
+
+        IngredientGroup egg = IngredientGroup.of("minecraft:egg", "minecraft:brown_egg", "minecraft:blue_egg");
+
+        // 8. Queso: leche cuajada
+        RECIPES.add(new RecipeSpec("queso", List.of(IngredientGroup.of("minecraft:milk_bucket")), "gastronomia:queso", 2));
+
+        // 9. Tamal: masa + carne + verdura, envuelto en hoja de plátano
+        RECIPES.add(new RecipeSpec(
+                "tamal",
+                List.of(
+                        IngredientGroup.of("gastronomia:masa_maiz"),
+                        IngredientGroup.of(
+                                "minecraft:porkchop", "minecraft:cooked_porkchop",
+                                "minecraft:chicken", "minecraft:cooked_chicken"
+                        ),
+                        IngredientGroup.of("minecraft:carrot", "minecraft:potato"),
+                        IngredientGroup.of("gastronomia:hoja_platano")
+                ),
+                "gastronomia:tamal",
+                2
+        ));
+
+        // 10. Buñuelos: masa + queso + huevo
+        RECIPES.add(new RecipeSpec(
+                "bunuelo",
+                List.of(IngredientGroup.of("gastronomia:masa_maiz"), IngredientGroup.of("gastronomia:queso"), egg),
+                "gastronomia:bunuelo",
+                4
+        ));
+
+        // 11. Arepa de huevo: arepa frita con un huevo dentro
+        RECIPES.add(new RecipeSpec(
+                "arepa_huevo", List.of(IngredientGroup.of("gastronomia:arepa"), egg), "gastronomia:arepa_huevo", 1));
     }
 
     public static List<RecipeSpec> getRecipes() {

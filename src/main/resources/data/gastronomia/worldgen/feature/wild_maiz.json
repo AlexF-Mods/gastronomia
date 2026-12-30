@@ -1,0 +1,10 @@
+{
+	"type": "minecraft:simple_block",
+	"to_place": {
+		"id": "gastronomia:mata_maiz",
+		"properties": {
+			"age": "3",
+			"half": "lower"
+		}
+	}
+}

@@ -1,0 +1,11 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"gastronomia:maracuya"
+	],
+	"result": {
+		"id": "gastronomia:semillas_maracuya",
+		"count": 2
+	}
+}

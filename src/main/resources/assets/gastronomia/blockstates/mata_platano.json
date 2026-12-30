@@ -1,0 +1,28 @@
+{
+	"variants": {
+		"age=0,half=lower": {
+			"model": "gastronomia:block/mata_platano_0"
+		},
+		"age=0,half=upper": {
+			"model": "gastronomia:block/mata_platano_0"
+		},
+		"age=1,half=lower": {
+			"model": "gastronomia:block/mata_platano_1"
+		},
+		"age=1,half=upper": {
+			"model": "gastronomia:block/mata_platano_1"
+		},
+		"age=2,half=lower": {
+			"model": "gastronomia:block/mata_platano_2"
+		},
+		"age=2,half=upper": {
+			"model": "gastronomia:block/mata_platano_2_top"
+		},
+		"age=3,half=lower": {
+			"model": "gastronomia:block/mata_platano_3"
+		},
+		"age=3,half=upper": {
+			"model": "gastronomia:block/mata_platano_3_top"
+		}
+	}
+}

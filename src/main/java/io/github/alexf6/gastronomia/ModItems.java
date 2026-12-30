@@ -99,6 +99,67 @@ public final class ModItems {
     public static final Item CAFE_CAMPESINO = registerDish("cafe_campesino", 2, 0.3F, ItemUseAnimation.DRINK, 1.2F, Items.GLASS_BOTTLE,
             entity -> entity.addEffect(new MobEffectInstance(MobEffects.SPEED, 900, 0)));
 
+    // Cosechas: varias se siembran tal cual
+    public static final Item YUCA = registerBlockItem("yuca", ModBlocks.YUCA_CROP);
+    public static final Item MAIZ = registerBlockItem("maiz", ModBlocks.MATA_MAIZ);
+    public static final Item SEMILLAS_LULO = registerBlockItem("semillas_lulo", ModBlocks.MATA_LULO);
+    public static final Item SEMILLAS_MARACUYA = registerBlockItem("semillas_maracuya", ModBlocks.MATA_MARACUYA);
+    public static final Item HIJUELO_PLATANO = registerBlockItem("hijuelo_platano", ModBlocks.MATA_PLATANO);
+    public static final Item HOJA_PLATANO = registerSimple("hoja_platano");
+    public static final Item MASA_MAIZ = registerSimple("masa_maiz");
+    public static final Item MANGO_SAPLING = register("mango_sapling",
+            props -> new BlockItem(ModBlocks.MANGO_SAPLING, props.useBlockDescriptionPrefix()));
+    public static final Item MANGO_LEAVES = register("mango_leaves",
+            props -> new BlockItem(ModBlocks.MANGO_LEAVES, props.useBlockDescriptionPrefix()));
+    public static final Item PLATANO = registerDish("platano", 3, 0.3F, ItemUseAnimation.EAT, 1.6F, null,
+            entity -> entity.addEffect(new MobEffectInstance(MobEffects.SPEED, 100, 0)));
+    public static final Item MANGO = registerDish("mango", 5, 0.6F, ItemUseAnimation.EAT, 1.2F, null,
+            entity -> entity.heal(2.0F));
+    public static final Item QUESO = registerDish("queso", 4, 0.6F, ItemUseAnimation.EAT, 1.2F, null,
+            entity -> entity.removeEffect(MobEffects.POISON));
+
+    // Fritos, asados y envueltos
+    public static final Item MAZORCA_ASADA = registerDish("mazorca_asada", 6, 0.6F, ItemUseAnimation.EAT, 1.6F, null,
+            entity -> entity.addEffect(new MobEffectInstance(MobEffects.SPEED, 400, 0)));
+    public static final Item AREPA = registerDish("arepa", 6, 0.6F, ItemUseAnimation.EAT, 1.2F, null,
+            entity -> entity.addEffect(new MobEffectInstance(MobEffects.HASTE, 600, 0)));
+    public static final Item AREPA_HUEVO = registerDish("arepa_huevo", 9, 0.8F, ItemUseAnimation.EAT, 1.6F, null,
+            entity -> {
+                entity.addEffect(new MobEffectInstance(MobEffects.HASTE, 1200, 0));
+                entity.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 600, 0));
+            });
+    public static final Item PATACON = registerDish("patacon", 6, 0.7F, ItemUseAnimation.EAT, 1.2F, null,
+            entity -> entity.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 400, 0)));
+    public static final Item TAMAL = registerDish("tamal", 12, 0.9F, ItemUseAnimation.EAT, 2.4F, null,
+            entity -> {
+                entity.heal(4.0F);
+                entity.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 1800, 0));
+                entity.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 900, 0));
+            });
+    public static final Item BUNUELO = registerDish("bunuelo", 5, 0.6F, ItemUseAnimation.EAT, 0.8F, null,
+            entity -> entity.addEffect(new MobEffectInstance(MobEffects.JUMP_BOOST, 400, 0)));
+    public static final Item PANDEBONO = registerDish("pandebono", 5, 0.7F, ItemUseAnimation.EAT, 0.8F, null,
+            entity -> entity.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 80, 0)));
+
+    // Jugos
+    public static final Item JUGO_LULO = registerDish("jugo_lulo", 4, 0.5F, ItemUseAnimation.DRINK, 1.2F, Items.GLASS_BOTTLE,
+            entity -> {
+                entity.setAirSupply(entity.getMaxAirSupply());
+                entity.addEffect(new MobEffectInstance(MobEffects.HASTE, 1200, 0));
+                entity.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, 600, 0));
+            });
+    public static final Item JUGO_MARACUYA = registerDish("jugo_maracuya", 4, 0.5F, ItemUseAnimation.DRINK, 1.2F, Items.GLASS_BOTTLE,
+            entity -> {
+                entity.removeEffect(MobEffects.NAUSEA);
+                entity.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 240, 0));
+            });
+    public static final Item JUGO_MANGO = registerDish("jugo_mango", 5, 0.6F, ItemUseAnimation.DRINK, 1.2F, Items.GLASS_BOTTLE,
+            entity -> {
+                entity.clearFire();
+                entity.addEffect(new MobEffectInstance(MobEffects.SPEED, 1200, 0));
+                entity.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 300, 0));
+            });
+
     public static final ResourceKey<CreativeModeTab> GASTRONOMIA_TAB_KEY = ResourceKey.create(
             Registries.CREATIVE_MODE_TAB,
             GastronomiaMod.id("gastronomia")
@@ -120,14 +181,36 @@ public final class ModItems {
             MANGO_BICHE,
             LULO,
             MARACUYA,
-            CAFE_CAMPESINO
+            CAFE_CAMPESINO,
+            PLATANO,
+            MANGO,
+            QUESO,
+            MAZORCA_ASADA,
+            AREPA,
+            AREPA_HUEVO,
+            PATACON,
+            TAMAL,
+            BUNUELO,
+            PANDEBONO,
+            JUGO_LULO,
+            JUGO_MARACUYA,
+            JUGO_MANGO
     );
 
     private static final List<Item> INGREDIENT_ITEMS = List.of(
             COFFEE_CHERRY,
             ROASTED_COFFEE_BEANS,
             CHILI_SEEDS,
-            CHILI_PEPPER
+            CHILI_PEPPER,
+            YUCA,
+            MAIZ,
+            MASA_MAIZ,
+            SEMILLAS_LULO,
+            SEMILLAS_MARACUYA,
+            HIJUELO_PLATANO,
+            HOJA_PLATANO,
+            MANGO_SAPLING,
+            MANGO_LEAVES
     );
 
     private static final List<Item> ALL_TAB_ITEMS = Stream.of(List.of(OLLA_BARRO), FOOD_TAB_ITEMS, INGREDIENT_ITEMS)

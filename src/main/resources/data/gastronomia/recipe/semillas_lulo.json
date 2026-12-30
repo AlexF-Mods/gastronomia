@@ -1,0 +1,11 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"gastronomia:lulo"
+	],
+	"result": {
+		"id": "gastronomia:semillas_lulo",
+		"count": 2
+	}
+}

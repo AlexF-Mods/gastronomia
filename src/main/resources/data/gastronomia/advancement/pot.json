@@ -1,0 +1,27 @@
+{
+	"parent": "gastronomia:root",
+	"display": {
+		"icon": {
+			"id": "gastronomia:olla_barro"
+		},
+		"title": {
+			"translate": "advancements.gastronomia.pot.title"
+		},
+		"description": {
+			"translate": "advancements.gastronomia.pot.description"
+		},
+		"frame": "task"
+	},
+	"criteria": {
+		"pot": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "gastronomia:olla_barro"
+					}
+				]
+			}
+		}
+	}
+}

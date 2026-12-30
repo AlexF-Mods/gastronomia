@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"gastronomia:lulo",
+		"gastronomia:lulo",
+		"minecraft:sugar",
+		"minecraft:glass_bottle",
+		"minecraft:glass_bottle",
+		"minecraft:water_bucket"
+	],
+	"result": {
+		"id": "gastronomia:jugo_lulo",
+		"count": 2
+	}
+}

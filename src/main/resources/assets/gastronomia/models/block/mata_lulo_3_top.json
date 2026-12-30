@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:block/cross",
+	"textures": {
+		"cross": "gastronomia:block/mata_lulo_3_top"
+	}
+}

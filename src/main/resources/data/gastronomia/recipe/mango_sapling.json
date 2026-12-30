@@ -1,0 +1,11 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"gastronomia:mango"
+	],
+	"result": {
+		"id": "gastronomia:mango_sapling",
+		"count": 1
+	}
+}

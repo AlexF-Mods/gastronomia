@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:block/cross",
+	"textures": {
+		"cross": "gastronomia:block/yuca_crop_stage1"
+	}
+}

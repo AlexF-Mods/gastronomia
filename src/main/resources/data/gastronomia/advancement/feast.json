@@ -1,0 +1,89 @@
+{
+	"parent": "gastronomia:farm",
+	"display": {
+		"icon": {
+			"id": "gastronomia:bandeja_paisa"
+		},
+		"title": {
+			"translate": "advancements.gastronomia.feast.title"
+		},
+		"description": {
+			"translate": "advancements.gastronomia.feast.description"
+		},
+		"frame": "challenge"
+	},
+	"criteria": {
+		"bandeja_paisa": {
+			"trigger": "minecraft:consume_item",
+			"conditions": {
+				"item": {
+					"items": "gastronomia:bandeja_paisa"
+				}
+			}
+		},
+		"ajiaco": {
+			"trigger": "minecraft:consume_item",
+			"conditions": {
+				"item": {
+					"items": "gastronomia:ajiaco"
+				}
+			}
+		},
+		"sancocho": {
+			"trigger": "minecraft:consume_item",
+			"conditions": {
+				"item": {
+					"items": "gastronomia:sancocho"
+				}
+			}
+		},
+		"tamal": {
+			"trigger": "minecraft:consume_item",
+			"conditions": {
+				"item": {
+					"items": "gastronomia:tamal"
+				}
+			}
+		},
+		"empanada": {
+			"trigger": "minecraft:consume_item",
+			"conditions": {
+				"item": {
+					"items": "gastronomia:empanada"
+				}
+			}
+		},
+		"arepa": {
+			"trigger": "minecraft:consume_item",
+			"conditions": {
+				"item": {
+					"items": "gastronomia:arepa"
+				}
+			}
+		},
+		"patacon": {
+			"trigger": "minecraft:consume_item",
+			"conditions": {
+				"item": {
+					"items": "gastronomia:patacon"
+				}
+			}
+		},
+		"bunuelo": {
+			"trigger": "minecraft:consume_item",
+			"conditions": {
+				"item": {
+					"items": "gastronomia:bunuelo"
+				}
+			}
+		},
+		"pandebono": {
+			"trigger": "minecraft:consume_item",
+			"conditions": {
+				"item": {
+					"items": "gastronomia:pandebono"
+				}
+			}
+		}
+	}
+}

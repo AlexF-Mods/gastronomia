@@ -1,0 +1,36 @@
+{
+	"display": {
+		"icon": {
+			"id": "gastronomia:maiz"
+		},
+		"title": {
+			"translate": "advancements.gastronomia.root.title"
+		},
+		"description": {
+			"translate": "advancements.gastronomia.root.description"
+		},
+		"frame": "task",
+		"background": "minecraft:block/yellow_terracotta"
+	},
+	"criteria": {
+		"any": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"gastronomia:yuca",
+							"gastronomia:maiz",
+							"gastronomia:lulo",
+							"gastronomia:maracuya",
+							"gastronomia:platano",
+							"gastronomia:mango_biche",
+							"gastronomia:coffee_cherry",
+							"gastronomia:chili_pepper"
+						]
+					}
+				]
+			}
+		}
+	}
+}

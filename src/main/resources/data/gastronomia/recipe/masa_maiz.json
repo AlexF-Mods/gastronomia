@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"gastronomia:maiz",
+		"gastronomia:maiz"
+	],
+	"result": {
+		"id": "gastronomia:masa_maiz",
+		"count": 2
+	}
+}

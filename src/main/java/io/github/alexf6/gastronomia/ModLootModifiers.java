@@ -16,7 +16,7 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCon
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 /**
- * Añade semillas de ají y cerezas de café a hierba silvestre y cofres de aldeas.
+ * Añade semillas de ají, cerezas de café, maíz, yuca y plátano a hierba silvestre y cofres de aldeas.
  */
 public final class ModLootModifiers {
 
@@ -44,9 +44,13 @@ public final class ModLootModifiers {
             if (SHORT_GRASS.equals(key) || TALL_GRASS.equals(key)) {
                 addDrop(tableBuilder, ModItems.CHILI_SEEDS, 0.04F, 1, 1);
                 addDrop(tableBuilder, ModItems.COFFEE_CHERRY, 0.025F, 1, 1);
+                addDrop(tableBuilder, ModItems.MAIZ, 0.02F, 1, 1);
             } else if (VILLAGE_CHESTS.contains(key)) {
                 addDrop(tableBuilder, ModItems.CHILI_SEEDS, 0.35F, 1, 3);
                 addDrop(tableBuilder, ModItems.COFFEE_CHERRY, 0.35F, 1, 3);
+                addDrop(tableBuilder, ModItems.MAIZ, 0.35F, 1, 3);
+                addDrop(tableBuilder, ModItems.YUCA, 0.35F, 1, 3);
+                addDrop(tableBuilder, ModItems.HIJUELO_PLATANO, 0.2F, 1, 1);
             }
         });
     }

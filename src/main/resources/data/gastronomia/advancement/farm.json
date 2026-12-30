@@ -1,0 +1,77 @@
+{
+	"parent": "gastronomia:root",
+	"display": {
+		"icon": {
+			"id": "gastronomia:platano"
+		},
+		"title": {
+			"translate": "advancements.gastronomia.farm.title"
+		},
+		"description": {
+			"translate": "advancements.gastronomia.farm.description"
+		},
+		"frame": "goal"
+	},
+	"criteria": {
+		"yuca": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "gastronomia:yuca"
+					}
+				]
+			}
+		},
+		"maiz": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "gastronomia:maiz"
+					}
+				]
+			}
+		},
+		"lulo": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "gastronomia:lulo"
+					}
+				]
+			}
+		},
+		"maracuya": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "gastronomia:maracuya"
+					}
+				]
+			}
+		},
+		"platano": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "gastronomia:platano"
+					}
+				]
+			}
+		},
+		"mango": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "gastronomia:mango"
+					}
+				]
+			}
+		}
+	}
+}

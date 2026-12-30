@@ -1,0 +1,22 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		[
+			"gastronomia:mango",
+			"gastronomia:mango_biche"
+		],
+		[
+			"gastronomia:mango",
+			"gastronomia:mango_biche"
+		],
+		"minecraft:sugar",
+		"minecraft:glass_bottle",
+		"minecraft:glass_bottle",
+		"minecraft:water_bucket"
+	],
+	"result": {
+		"id": "gastronomia:jugo_mango",
+		"count": 2
+	}
+}

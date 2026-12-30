@@ -1,0 +1,25 @@
+{
+	"parent": "gastronomia:pot",
+	"display": {
+		"icon": {
+			"id": "gastronomia:tamal"
+		},
+		"title": {
+			"translate": "advancements.gastronomia.tamal.title"
+		},
+		"description": {
+			"translate": "advancements.gastronomia.tamal.description"
+		},
+		"frame": "task"
+	},
+	"criteria": {
+		"eat": {
+			"trigger": "minecraft:consume_item",
+			"conditions": {
+				"item": {
+					"items": "gastronomia:tamal"
+				}
+			}
+		}
+	}
+}

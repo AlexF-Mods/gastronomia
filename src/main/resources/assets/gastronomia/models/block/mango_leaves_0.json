@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:block/leaves",
+	"textures": {
+		"all": "gastronomia:block/mango_leaves_0"
+	}
+}
