@@ -71,4 +71,14 @@ class ResourcesTest {
             return files.filter(f -> f.toString().endsWith(".json")).toList();
         }
     }
+
+    /** Sin este filtro la planta reemplaza el bloque sólido que encuentre, incluidas las aldeas. */
+    @Test
+    void wildCropsOnlyGrowInAirAboveSoil() throws IOException {
+        for (Path file : jsonFiles(ROOT.resolve("data/" + ID + "/worldgen/placed_feature"))) {
+            String json = Files.readString(file);
+            assertTrue(json.contains("block_predicate_filter") && json.contains("minecraft:air")
+                    && json.contains("minecraft:grass_block"), file.toString());
+        }
+    }
 }

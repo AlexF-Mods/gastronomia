@@ -7,6 +7,7 @@
 - Los mundos con los ids antiguos conservan todo; `ollaCookTimeTicks` se lee de `config/puebloyparamo.json` mientras no esté aquí.
 - Corregido: el mod no compilaba en 26.3 y sus recetas impedían cargar el mundo.
 - Corregido: tablas de botín y generación de plantas silvestres en el formato de 26.3.
+- Corregido: el café y el ají silvestres podían reemplazar bloques sólidos al generarse (por ejemplo, el piso de un pueblo). Ahora solo crecen en aire sobre tierra o césped.
 
 ## 1.0.0
 
