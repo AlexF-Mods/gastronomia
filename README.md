@@ -1,6 +1,6 @@
 # Gastronomía
 
-Fabric, Minecraft 26.3, Java 25. Mod de gastronomía y consumibles con buffs pensados para supervivencia y PvP, además de cultivos completos de café y ají picante que se generan en el mundo. Hay que tener el mod en cliente y servidor.
+Fabric, Minecraft 26.3, Java 25. Mod de gastronomía y consumibles con buffs pensados para supervivencia y PvP, además de ocho cultivos colombianos que se generan en el mundo y se pueden sembrar. Hay que tener el mod en cliente y servidor.
 
 ## Cultivos e ingredientes
 
@@ -8,6 +8,23 @@ Fabric, Minecraft 26.3, Java 25. Mod de gastronomía y consumibles con buffs pen
   - Se siembra directamente en tierra arada (`coffee_crop`) y, al tostarse en horno, ahumador o fogata, produce **granos de café tostados**.
 - **Ají silvestre (`wild_chili`)**: aparece en sabana, jungla y llanuras. Suelta **ají picante** y **semillas de ají** (también en hierba y cofres de aldeas).
   - Las semillas se siembran en tierra arada (`chili_crop`), y un ají picante se puede desgranar en 2 semillas en la mesa de crafteo.
+
+### Matas y frutas
+
+Todas aparecen silvestres. En tierra arada húmeda crecen el doble de rápido, y el polvo de hueso las adelanta una etapa.
+
+| Planta | Dónde aparece | Se siembra con | Cosecha |
+|---|---|---|---|
+| **Yuca** | Sabana, jungla y llanuras | Yuca, en tierra arada | Se arranca |
+| **Maíz** | Sabana y llanuras; a veces en la hierba alta | Maíz | Se arranca |
+| **Lulo** | Bosque y colinas | Semillas de lulo | Clic derecho; la mata vuelve a dar |
+| **Maracuyá** | Jungla y bosque | Semillas de maracuyá | Clic derecho; la mata vuelve a dar |
+| **Plátano** | Jungla y pantano | Hijuelo de plátano | Clic derecho: plátanos y hoja; la mata vuelve a dar |
+| **Mango** | Árbol en jungla, sabana y llanuras | Brote de mango | Clic derecho en las hojas: verde da mango biche, naranja da mango maduro |
+
+- El maíz, el lulo, el maracuyá y el plátano también se siembran en césped o tierra, y necesitan **dos bloques de alto libres**.
+- Un lulo o un maracuyá da 2 semillas en la mesa de crafteo, y un mango maduro da 1 brote.
+- Los cofres de aldea pueden traer maíz, yuca e hijuelos.
 
 ## Consumibles y efectos
 
@@ -22,6 +39,19 @@ Fabric, Minecraft 26.3, Java 25. Mod de gastronomía y consumibles con buffs pen
 | **Bon Bon Bum** | Azúcar + palo + bayas dulces (da 2) o manzana (da 3) | Consumo rápido (0.8 s, como algas secas), comible con hambre llena, cura 2 corazones al instante (cooldown 1.5 s). |
 | **Chocoramo** | Cacao + trigo + huevo + azúcar (da 2) | Consumo rápido (0.8 s), comible con hambre llena, cura 3 corazones al instante (cooldown 2 s). |
 
+## Comida de casa
+
+| Ítem | Receta | Efectos al consumir |
+|---|---|---|
+| **Masa de maíz** | 2 maíz (da 2) | Ingrediente |
+| **Mazorca asada** | Maíz al horno, ahumador o fogata | Velocidad (20 s) |
+| **Arepa** | Masa de maíz al horno, ahumador o fogata | Prisa Minera (30 s) |
+| **Patacón** | Plátano al horno, ahumador o fogata | Resistencia (20 s) |
+| **Pandebono** | Yuca + queso + huevo (da 3) | Regeneración breve (4 s) |
+| **Lulada** | 2 lulos + azúcar + 2 botellas de vidrio + cubeta de agua (da 2) | Recupera el aire; Prisa Minera (60 s) y Respiración Acuática (30 s) |
+| **Jugo de maracuyá** | 2 maracuyás + lo mismo (da 2) | Quita Náuseas; Regeneración (12 s) |
+| **Jugo de mango** | 2 mangos, maduros o biches, + lo mismo (da 2) | Apaga el fuego; Velocidad (60 s) y Resistencia al Fuego (15 s) |
+
 ## Olla de barro
 
 `olla_barro` cocina sobre fogata, fuego, lava, magma u horno encendido. Tiene 4 casillas de ingredientes, sin orden, y una de salida. Agua es un balde o un frasco de agua.
@@ -30,15 +60,25 @@ Fabric, Minecraft 26.3, Java 25. Mod de gastronomía y consumibles con buffs pen
 |---|---|---|
 | **Aguapanela caliente** | agua + azúcar o caña | Quita el frío; Velocidad y Prisa Minera |
 | **Caldo de costilla** | agua + res + papa | Cura 2 corazones, quita Náuseas y Fatiga Minera; Velocidad |
-| **Ajiaco santafereño** | agua + pollo + papa + leche, zanahoria o bayas | Absorción II |
-| **Sancocho trifásico** | agua + res, cerdo o pollo + papa + zanahoria o remolacha | Regeneración y Fuerza |
+| **Ajiaco santafereño** | agua + pollo + papa + leche, zanahoria, bayas o maíz | Absorción II |
+| **Sancocho trifásico** | agua + res, cerdo o pollo + papa o yuca + zanahoria, remolacha, plátano o maíz | Regeneración y Fuerza |
 | **Tinto** (2) | agua + café tostado + azúcar o caña | los del tinto |
 | **Empanada con ají** (2) | ají + trigo + res o cerdo + papa | los de la empanada con ají |
 | **Café campesino** (2) | agua + cacao + azúcar | Velocidad |
+| **Queso costeño** (2) | leche | Quita el Veneno |
+| **Tamal** (2) | masa de maíz + cerdo o pollo + zanahoria o papa + hoja de plátano | Cura 2 corazones; Absorción (90 s) y Resistencia (45 s) |
+| **Buñuelo** (4) | masa de maíz + queso + huevo | Supersalto (20 s) |
+| **Arepa de huevo** | arepa + huevo | Prisa Minera (60 s) y Fuerza (30 s) |
 
-**Mango biche**, **lulo** y **maracuyá** no tienen receta: los vende el vendedor ambulante de `comerciocriollo`.
+Si los ingredientes sirven para ajiaco y para sancocho (pollo, papa y zanahoria o maíz), sale ajiaco.
+
+El vendedor ambulante de `comerciocriollo` también vende **mango biche**, **lulo** y **maracuyá**.
 
 La olla estaba en `puebloyparamo` 1.x y las frutas en `mitosyfauna` 1.x. Los mundos guardados con esos ids cargan solos (`LegacyIds`). No se puede combinar con versiones de esos mods anteriores a 2.0.0.
+
+## Logros
+
+Nueve logros en una pestaña propia guían desde la primera planta silvestre hasta **Colombia en un plato**, que pide comer nueve platos típicos.
 
 ## Configuración
 
@@ -56,6 +96,9 @@ La olla estaba en `puebloyparamo` 1.x y las frutas en `mitosyfauna` 1.x. Los mun
 | `GastronomiaMod` | Inicialización principal del mod (`MOD_ID = "gastronomia"`) |
 | `GastronomiaConfig` | Lectura, validación y límites de `config/gastronomia.json` |
 | `GastronomiaCropBlock`, `WildCropBlock`, `ModBlocks` | Cultivos agrícolas y plantas silvestres |
+| `plant/PlantGrowth` | Etapas y velocidad de crecimiento, sin tipos de Minecraft |
+| `plant/TallPlantBlock`, `plant/Harvest` | Matas de dos bloques y su cosecha (`loot_table/harvest/`) |
+| `plant/MangoLeavesBlock`, `plant/MangoSaplingBlock` | Árbol de mango |
 | `ConsumableProfile`, `ConsumableTooltipFormatter`, `GastronomiaConsumableItem`, `ModItems` | Perfil de consumibles, tooltips dinámicos, registro de ítems y pestaña creativa |
 | `ModOlla`, `olla/`, `client/ClayPotScreen` | Olla de barro: bloque, menú, pantalla, recetas y su lógica pura (`OllaLogic`) |
 | `DescribedItem` | Platos y frutas con un efecto fijo |
