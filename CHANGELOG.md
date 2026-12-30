@@ -6,6 +6,7 @@
 - Comida nueva: mazorca asada, arepa, arepa de huevo, patacón, tamal, buñuelo, pandebono, queso costeño, lulada, jugo de maracuyá y jugo de mango.
 - El sancocho acepta yuca, plátano y maíz; el ajiaco acepta maíz.
 - Nueve logros en una pestaña propia.
+- Corregido: los aldeanos y animales ya no intentan atravesar la olla de barro: la rodean.
 - Corregido: el café y el ají silvestres casi no aparecían en 26.3, porque la etiqueta `dirt` ya no incluye el césped.
 - Olla de barro con aguapanela, caldo de costilla, ajiaco y sancocho, que venían de `puebloyparamo`. El tinto, la empanada con ají y el café campesino también se cocinan en ella.
 - Mango biche, lulo, maracuyá y café campesino, que venían de `mitosyfauna`.
