@@ -6,6 +6,7 @@
 - Comida nueva: mazorca asada, arepa, arepa de huevo, patacón, tamal, buñuelo, pandebono, queso costeño, lulada, jugo de maracuyá y jugo de mango.
 - El sancocho acepta yuca, plátano y maíz; el ajiaco acepta maíz.
 - Nueve logros en una pestaña propia.
+- Español de España: «patata» y «zumo» en lugar de «papa» y «jugo».
 - Corregido: los aldeanos y animales ya no intentan atravesar la olla de barro: la rodean.
 - Corregido: el café y el ají silvestres casi no aparecían en 26.3, porque la etiqueta `dirt` ya no incluye el césped.
 - Corregido: la lluvia y la nieve atravesaban la olla de barro en 26.3.
