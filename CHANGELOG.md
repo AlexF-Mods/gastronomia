@@ -8,6 +8,7 @@
 - Nueve logros en una pestaña propia.
 - Corregido: los aldeanos y animales ya no intentan atravesar la olla de barro: la rodean.
 - Corregido: el café y el ají silvestres casi no aparecían en 26.3, porque la etiqueta `dirt` ya no incluye el césped.
+- Corregido: la lluvia y la nieve atravesaban la olla de barro en 26.3.
 - Olla de barro con aguapanela, caldo de costilla, ajiaco y sancocho, que venían de `puebloyparamo`. El tinto, la empanada con ají y el café campesino también se cocinan en ella.
 - Mango biche, lulo, maracuyá y café campesino, que venían de `mitosyfauna`.
 - Los mundos con los ids antiguos conservan todo; `ollaCookTimeTicks` se lee de `config/puebloyparamo.json` mientras no esté aquí.

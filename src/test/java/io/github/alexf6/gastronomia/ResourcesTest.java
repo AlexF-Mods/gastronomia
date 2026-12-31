@@ -54,6 +54,16 @@ class ResourcesTest {
         }
     }
 
+    /** Desde 26.3 la lluvia usa esta etiqueta, no la forma del bloque. La detiene la olla; las matas no tienen colisión. */
+    @Test
+    void rainDoesNotFallThroughTheClayPot() throws IOException {
+        String tag = Files.readString(ROOT.resolve("data/minecraft/tags/block/blocks_motion_no_leaves.json"));
+        for (Path file : jsonFiles(ASSETS.resolve("blockstates"))) {
+            String name = file.getFileName().toString().replace(".json", "");
+            assertEquals(name.equals("olla_barro"), tag.contains("\"" + ID + ":" + name + "\""), name);
+        }
+    }
+
     @Test
     void everyBlockDropsSomething() throws IOException {
         for (Path file : jsonFiles(ASSETS.resolve("blockstates"))) {
