@@ -5,6 +5,7 @@
 - Seis cultivos nuevos: yuca, maíz, lulo, maracuyá, plátano y árbol de mango. Todos aparecen silvestres. El lulo, el maracuyá, el plátano y el mango vuelven a dar fruto sin arrancarlos.
 - Comida nueva: mazorca asada, arepa, arepa de huevo, patacón, tamal, buñuelo, pandebono, queso costeño, lulada, jugo de maracuyá y jugo de mango.
 - El sancocho acepta yuca, plátano y maíz; el ajiaco acepta maíz.
+- Platos, bebidas, frutas y cosechas en 3D, en la mano, en el suelo, en un marco y en el inventario. La olla de barro es redonda y su fuego se ve.
 - Nueve logros en una pestaña propia.
 - Español de España: «patata» y «zumo» en lugar de «papa» y «jugo».
 - Corregido: los aldeanos y animales ya no intentan atravesar la olla de barro: la rodean.

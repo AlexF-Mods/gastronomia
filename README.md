@@ -88,8 +88,10 @@ Nueve logros en una pestaña propia guían desde la primera planta silvestre has
 
 ```bash
 ./gradlew test        # pruebas de configuración, perfiles y tambaleo de cámara
-./gradlew build       # compila, prueba y deja el jar en build/libs/
+python3 -B tools/build_dishes.py   # modelos 3D de los platos y de la olla
 ```
+
+Cada plato es una función de `tools/build_dishes.py` que esculpe cubos de 1 px; `tools/voxel.py` los convierte en un modelo con pocas caras y su textura. Se edita el script, no el JSON ni el PNG. El icono plano se sigue usando en las partículas al comer.
 
 | Clase | Responsabilidad |
 |---|---|
